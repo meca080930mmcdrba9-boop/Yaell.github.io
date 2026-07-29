@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Yael ✨</title>
+  
+  <!-- Fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Iconos de FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* VARIABLES DE COLOR Y ESTILO */
+    :root {
+      --bg-dark: #0b0f19;
+      --card-bg: rgba(22, 28, 45, 0.65);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --primary: #8b5cf6;
+      --primary-glow: rgba(139, 92, 246, 0.4);
+      --accent: #ec4899;
+      --accent-glow: rgba(236, 72, 153, 0.4);
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.4);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-sub: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* LUCES DE FONDO AMBIENTALES */
+    .bg-blob-1 {
+      position: fixed;
+      top: 15%;
+      left: 20%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-blob-2 {
+      position: fixed;
+      bottom: 15%;
+      right: 20%;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .main-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 580px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #a78bfa;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 span {
+      background: linear-gradient(135deg, #a78bfa, #f472b6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* PANEL INTERACTIVO DE TEXTO */
+    .display-panel {
+      background: rgba(11, 15, 25, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .panel-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a78bfa;
+      margin-bottom: 10px;
+    }
+
+    .panel-text {
+      font-size: 1.02rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* GRID DE BOTONES */
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-action i {
+      font-size: 1.1rem;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-1 {
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      box-shadow: 0 4px 18px var(--primary-glow);
+    }
+
+    .btn-2 {
+      background: linear-gradient(135deg, #db2777, #ea580c);
+      box-shadow: 0 4px 18px var(--accent-glow);
+    }
+
+    .btn-3 {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      box-shadow: 0 4px 18px var(--cyan-glow);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn-action:hover i {
+      transform: translateX(4px);
+    }
+
+    .btn-action:active {
+      transform: translateY(0);
+    }
+
+    /* SECCIÓN DE LA CARTA EXTENSA */
+    .letter-wrapper {
+      border-top: 1px solid var(--card-border);
+      padding-top: 24px;
+      text-align: center;
+    }
+
+    .btn-toggle-letter {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px 24px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-toggle-letter:hover {
+      background: rgba(139, 92, 246, 0.15);
+      border-color: rgba(139, 92, 246, 0.4);
+      color: #a78bfa;
+    }
+
+    .letter-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, padding 0.4s ease;
+      background: rgba(11, 15, 25, 0.8);
+      border-radius: 20px;
+      text-align: left;
+      margin-top: 0;
+      border: 1px solid transparent;
+    }
+
+    .letter-content.open {
+      max-height: 700px;
+      opacity: 1;
+      padding: 24px;
+      margin-top: 16px;
+      border-color: rgba(139, 92, 246, 0.25);
+    }
+
+    .letter-content p {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .letter-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-signature {
+      font-weight: 700;
+      color: #a78bfa !important;
+      margin-top: 18px;
+    }
+
+    /* PARTICULAS / CORAZONES */
+    .floating-particle {
+      position: fixed;
+      top: -30px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: fallAnimation linear forwards;
+    }
+
+    @keyframes fallAnimation {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Luces ambientales de fondo -->
+  <div class="bg-blob-1"></div>
+  <div class="bg-blob-2"></div>
+
+  <!-- Tarjeta Principal -->
+  <main class="main-container">
+    
+    <header class="header">
+      <div class="tag"><i class="fa-solid fa-code"></i> Un espacio para ti</div>
+      <h1> <span>Yael</span> ✨</h1>
+      <p>Espero te guste.</p>
+    </header>
+
+    <!-- Visualizador de texto cambiante -->
+    <section class="display-panel">
+      <div class="panel-label">
+        <i class="fa-solid fa-sparkles"></i>
+        <span id="panel-title">Interactúa con la página</span>
+      </div>
+      <p class="panel-text" id="panel-content">
+        Toca cualquiera de los tres botonesssss.
+      </p>
+    </section>
+
+    <!-- Botones principales -->
+    <div class="button-group">
+      <button class="btn-action btn-1" onclick="updateMessage('complicidad')">
+        <span>⚡ Lo que más me gusta de ti</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <button class="btn-action btn-2" onclick="updateMessage('dinamica')">
+        <span>Lo importante que eres para mi</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <button class="btn-action btn-3" onclick="triggerEffect()">
+        <span>Un recordatorio directo</span>
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+    </div>
+
+    <!-- Carta desplegable -->
+    <section class="letter-wrapper">
+      <button class="btn-toggle-letter" id="letter-btn" onclick="toggleLetter()">
+        <i class="fa-regular fa-envelope-open"></i>
+        <span>Leer carta completa</span>
+      </button>
+
+      <div class="letter-content" id="letter-box">
+        <p><strong>Para Yael:</strong></p>
+        <p>
+          Quería darte un detalle diferente, algo hecho a medida y con intención. A veces en el día a día se nos olvida decir las cosas tal cual son, así que aproveché este código para dejarlo bien claro por escrito.
+        </p>
+        <p>
+          Quiero agradecerte por ser alguien en quien realmente se puede confiar, por tu sentido del humor y por la paciencia. Me gusta mucho cómo nos llevamos, la facilidad con la que platicamos de cualquier tema y la libertad de ser nosotros mismos sin filtros ni poses.
+        </p>
+        <p>
+          No hace falta ponerme súper melosa para decirte que eres una persona increíblemente especial para mí. Me da mucho gusto ver cómo le pones ganas a tus cosas, tu forma de pensar y lo cómodo que es compartir el tiempo contigo.
+        </p>
+        <p>
+          Espero que esta página te saque una buena sonrisa. Gracias por las risas, las pláticas y por estar presente.Vamos por más momentos cheveres hanush.✨
+        </p>
+        <p class="letter-signature">Con mucho cariño de Abi❤️</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* DATOS DE LOS BOTONES (Textos más largos pero relajados) */
+    const messages = {
+      complicidad: {
+        title: "Complicidad y buena vibra",
+        text: "Solo quería recordarte lo increíblemente importante que eres para mí. Amo la forma en la que me haces reír, la tranquilidad que me das cuando estoy a tu lado y la manera tan bonita en la que siempre me apoyas.✨"
+      },
+      dinamica: {
+        title: "Momentos reales",
+        text: "Gracias por cada sonrisa, por tus abrazos que me hacen sentir en casa y por apoyarme siempre. Contar contigo y compartir mi día a día a tu lado es de las mejores cosas que me pasan. No importa qué tan complicado o cansado sea un día, saber que estás ahí siempre lo hace mucho mejor."
+      },
+      recordatorio: {
+        title: "Cero rodeos",
+        text: "Este es solo un recordatorio directo de que vales muchísimo la pena, que me alegra un buen tenerte cerca y que haces que los días normales sean bastante más interesantes. Sigue siendo tal como eres, Yael"
+      }
+    };
+
+    /* Cambiar mensaje suavemente */
+    function updateMessage(key) {
+      const titleEl = document.getElementById('panel-title');
+      const contentEl = document.getElementById('panel-content');
+
+      titleEl.parentElement.style.opacity = '0';
+      contentEl.style.opacity = '0';
+      contentEl.style.transform = 'translateY(6px)';
+
+      setTimeout(() => {
+        titleEl.innerText = messages[key].title;
+        contentEl.innerText = messages[key].text;
+
+        titleEl.parentElement.style.opacity = '1';
+        contentEl.style.opacity = '1';
+        contentEl.style.transform = 'translateY(0)';
+      }, 200);
+    }
+
+    /* Botón especial con sorpresa de partículas */
+    function triggerEffect() {
+      updateMessage('recordatorio');
+
+      // Crear lluvia de figuras
+      const icons = ['✨', '⚡', '💖', '⭐', '🎈'];
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => {
+          const particle = document.createElement('div');
+          particle.className = 'floating-particle';
+          particle.innerText = icons[Math.floor(Math.random() * icons.length)];
+          particle.style.left = Math.random() * 95 + 'vw';
+          particle.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+          particle.style.fontSize = (Math.random() * 14 + 18) + 'px';
+          document.body.appendChild(particle);
+
+          setTimeout(() => particle.remove(), 4000);
+        }, i * 80);
+      }
+    }
+
+    /* Mostrar / Ocultar carta */
+    function toggleLetter() {
+      const letterBox = document.getElementById('letter-box');
+      const letterBtn = document.getElementById('letter-btn');
+      
+      const isOpen = letterBox.classList.contains('open');
+
+      if (isOpen) {
+        letterBox.classList.remove('open');
+        letterBtn.innerHTML = '<i class="fa-regular fa-envelope-open"></i><span>Leer carta completa</span>';
+      } else {
+        letterBox.classList.add('open');
+        letterBtn.innerHTML = '<i class="fa-solid fa-xmark"></i><span>Cerrar carta</span>';
+      }
+    }
+  </script>
+</body>
+</html>
